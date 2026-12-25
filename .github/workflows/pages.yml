@@ -22,9 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
-      - run: npm install
-      - run: npm run build
+      - run: node .yarn/releases/yarn-3.2.0.cjs install --immutable
+      - run: node .yarn/releases/yarn-3.2.0.cjs build
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
