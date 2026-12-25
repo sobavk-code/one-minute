@@ -1,0 +1,315 @@
+/* Возможности с вкладками и широкая карточка */
+
+.tabsSection {
+  padding-block: var(--kit-section-py);
+}
+
+.tabsOnPanel {
+  background: #dadce6;
+}
+
+.tabsTitle {
+  margin-bottom: var(--kit-heading-gap);
+  max-width: 800px;
+}
+
+.tabsTitleCenter {
+  margin-bottom: var(--kit-heading-gap);
+  text-align: center;
+}
+
+.tabsGrid {
+  align-items: start;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 512px) minmax(0, 672px);
+  justify-content: space-between;
+}
+
+.tabsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+.tabsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tabButton {
+  background: transparent;
+  border: 0;
+  border-radius: var(--kit-radius-card);
+  color: var(--kit-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+  gap: 12px;
+  padding: 20px 24px;
+  text-align: left;
+  transition: background 0.15s ease;
+  width: 100%;
+}
+
+.tabButton:hover {
+  background: rgb(255 255 255 / 55%);
+}
+
+.tabButton:focus-visible {
+  outline: 2px solid var(--kit-text-link);
+  outline-offset: -2px;
+}
+
+.tabButtonActive {
+  background: #fff;
+  cursor: default;
+}
+
+.tabTitle {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.tabButtonActive .tabTitle {
+  font-size: 32px;
+  letter-spacing: -0.6px;
+  line-height: 36px;
+}
+
+@media (max-width: 767px) {
+  .tabButtonActive .tabTitle {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+.tabText {
+  color: var(--kit-text-secondary);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.preview {
+  background: #fff;
+  border-radius: var(--kit-radius-card);
+  overflow: clip;
+}
+
+.previewImg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.previewPlaceholder {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  min-height: 400px;
+  padding: 48px;
+}
+
+.previewPlaceholderTitle {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.6px;
+  line-height: 36px;
+  margin: 0;
+}
+
+.previewPlaceholderText {
+  color: var(--kit-text-secondary);
+  font-size: 18px;
+  line-height: 26px;
+  margin: 0;
+  max-width: 460px;
+}
+
+@media (max-width: 1023px) {
+  .tabsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Широкая карточка */
+.fcHead {
+  margin-bottom: var(--kit-heading-gap);
+}
+
+.fcHeadCenter {
+  text-align: center;
+}
+
+.fcSubtitle {
+  color: var(--kit-text-secondary);
+  margin: 24px auto 0;
+  max-width: 800px;
+}
+
+.fcCard {
+  align-items: stretch;
+  background: #fff;
+  border: 1px solid var(--kit-border);
+  border-radius: var(--kit-radius-card);
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: clip;
+  padding: var(--kit-card-padding);
+}
+
+.fcText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  min-width: 0;
+}
+
+.fcCardTitle {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 30px;
+  margin: 0;
+  max-width: 560px;
+}
+
+@media (min-width: 1024px) {
+  .fcCardTitle {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+
+.fcTextBody {
+  color: var(--kit-text-secondary);
+  font-size: 16px;
+  line-height: 24px;
+  margin: 0;
+  max-width: 560px;
+}
+
+.fcBullets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fcBullet {
+  align-items: flex-start;
+  display: flex;
+  font-size: 16px;
+  gap: 8px;
+  line-height: 24px;
+}
+
+.fcBullet img {
+  flex: none;
+  margin-top: 4px;
+}
+
+.fcStats {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fcStat {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 30px;
+}
+
+.fcScenarioIntro {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+  margin: 0;
+}
+
+.fcScenarioCols {
+  display: grid;
+  gap: 24px 48px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.fcScenarioList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fcScenarioItem {
+  align-items: flex-start;
+  display: flex;
+  font-size: 16px;
+  gap: 10px;
+  line-height: 24px;
+}
+
+.fcScenarioArrow {
+  color: var(--kit-brand);
+  flex: none;
+  font-weight: 600;
+}
+
+.fcScenarioLink {
+  color: var(--kit-text-link);
+  font-weight: 500;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.fcScenarioLink:hover {
+  text-decoration: underline;
+}
+
+.fcCta {
+  margin-top: 8px;
+}
+
+.fcMedia {
+  min-width: 0;
+}
+
+.fcMediaImg {
+  border-radius: 16px;
+  display: block;
+  height: 100%;
+  min-height: 260px;
+  object-fit: cover;
+  width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .fcCard {
+    grid-template-columns: 1fr;
+  }
+
+  .fcMediaImg {
+    max-height: 360px;
+  }
+
+  .fcScenarioCols {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,482 @@
+/* Главный экран (hero): centered / split / panel / course */
+
+.hero {
+  overflow: clip;
+  position: relative;
+}
+
+.dark {
+  background: var(--kit-bg-dark);
+  color: #fff;
+}
+
+.bg {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  /* фоны героев KIT рассчитаны под композицию с фото справа */
+  object-position: 82% 40%;
+  position: absolute;
+  width: 100%;
+  z-index: 0;
+}
+
+/* Шапка поверх фона */
+.heroHeader {
+  position: relative;
+  z-index: 2;
+}
+
+.heroHeaderInner {
+  align-items: center;
+  backdrop-filter: blur(8px);
+  display: flex;
+  height: 80px;
+  justify-content: space-between;
+  margin-inline: auto;
+  max-width: 1920px;
+  padding: 6px 16px;
+}
+
+@media (min-width: 768px) {
+  .heroHeaderInner {
+    padding-inline: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroHeaderInner {
+    padding-inline: 64px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .heroHeaderInner {
+    padding-inline: 120px;
+  }
+}
+
+.heroLogoImg {
+  display: block;
+  height: 55px;
+  width: auto;
+}
+
+/* Centered / panel */
+.centered {
+  padding: 64px 0 80px;
+}
+
+@media (min-width: 1024px) {
+  .centered {
+    min-height: 840px;
+  }
+}
+
+.centered:has(.heroHeader) {
+  padding-top: 40px;
+}
+
+.centerCol {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-inline: auto;
+  max-width: 900px;
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.title {
+  text-wrap: balance;
+}
+
+.subtitle {
+  color: var(--kit-text-secondary);
+  margin: 0;
+  max-width: 640px;
+  text-wrap: balance;
+}
+
+.dark .subtitle {
+  color: var(--kit-white-70);
+}
+
+.meta {
+  color: var(--kit-white-70);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: center;
+  margin: 0;
+}
+
+.metaItem {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.split .ctaRow {
+  justify-content: flex-start;
+}
+
+/* Всплывающие чипсы: десктоп — абсолютные, мобильные — ряд под CTA */
+.chip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.chipsMobileRow {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .chip {
+    display: none;
+  }
+
+  .chipsMobileRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 32px;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.chipMobile {
+  backdrop-filter: none;
+  background: var(--kit-bg-secondary);
+  color: var(--kit-text);
+}
+
+/* Нижняя панель-мокап */
+.panelMedia {
+  margin-top: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.panelMedia img {
+  border-radius: 24px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.panelCards {
+  background: #fff;
+  border-radius: 24px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.panelCard {
+  background: var(--kit-bg-secondary);
+  border-radius: var(--kit-radius-card);
+  padding: 20px;
+}
+
+.panelCard img {
+  border-radius: 12px;
+  display: block;
+  height: auto;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.panelCardTitle {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  margin: 0 0 8px;
+}
+
+.panelCardText {
+  color: var(--kit-text-secondary);
+  font-size: 16px;
+  line-height: 24px;
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .panelCards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Split: текст слева, медиа справа (или наоборот) */
+.split {
+  padding: 64px 0 80px;
+}
+
+.splitGrid {
+  align-items: center;
+  display: grid;
+  gap: clamp(32px, 5vw, 80px);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  position: relative;
+  z-index: 1;
+}
+
+.splitReverse .splitMedia {
+  order: -1;
+}
+
+.splitText {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.splitText .badges {
+  justify-content: flex-start;
+}
+
+.splitMedia img {
+  border-radius: 24px;
+  display: block;
+  height: auto;
+  max-height: 640px;
+  object-fit: cover;
+  object-position: center top;
+  width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .splitGrid {
+    gap: 40px;
+    grid-template-columns: 1fr;
+  }
+
+  .splitMedia {
+    margin-inline: auto;
+    max-width: 460px;
+    order: 2;
+    width: 100%;
+  }
+
+  .splitReverse .splitMedia {
+    order: 2;
+  }
+}
+
+/* Course: инфо-карточка + программа */
+.course {
+  background: var(--kit-bg-page);
+  padding: 64px 0 80px;
+}
+
+.courseGrid {
+  align-items: start;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  position: relative;
+  z-index: 1;
+}
+
+.courseInfo {
+  background: #fff;
+  border-radius: var(--kit-radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: var(--kit-card-padding);
+}
+
+.courseTitle {
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  line-height: 44px;
+  margin: 0;
+}
+
+.courseText {
+  color: var(--kit-text-secondary);
+  margin: 0;
+}
+
+.courseBulletsTitle {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  margin: 8px 0 0;
+}
+
+.courseBullets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.courseBullet {
+  align-items: flex-start;
+  display: flex;
+  font-size: 16px;
+  gap: 8px;
+  line-height: 24px;
+}
+
+.checkIcon {
+  color: var(--kit-brand);
+  flex: none;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.courseInfo .btn {
+  align-self: flex-start;
+  margin-top: 8px;
+  min-height: 48px;
+  padding-block: 12px;
+}
+
+.courseProgram {
+  background: #fff;
+  border-radius: var(--kit-radius-card);
+  padding: var(--kit-card-padding);
+}
+
+.programTitle {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  margin: 0 0 20px;
+}
+
+.moduleList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.moduleRow {
+  align-items: center;
+  background: var(--kit-bg-page);
+  border-radius: var(--kit-radius-card);
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 16px 20px;
+}
+
+.moduleText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.moduleLabel {
+  color: var(--kit-brand);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  margin: 0;
+}
+
+.moduleName {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  margin: 0;
+}
+
+.moduleImg {
+  border-radius: 12px;
+  flex: none;
+  height: 132px;
+  object-fit: cover;
+  width: 324px;
+}
+
+@media (max-width: 1023px) {
+  .courseGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .moduleImg {
+    width: 160px;
+  }
+}
+
+@media (max-width: 767px) {
+  .centered {
+    padding: 48px 0 64px;
+  }
+
+  /* на мобильных фотофоны героев уводим под светлую вуаль, чтобы текст читался */
+  .centered:has(.bg)::after {
+    background: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 90%) 0%,
+      rgb(255 255 255 / 80%) 52%,
+      rgb(255 255 255 / 42%) 80%,
+      rgb(255 255 255 / 0%) 100%
+    );
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0;
+  }
+
+  .centered:has(.bg) .bg {
+    object-position: 55% 50%;
+  }
+
+  .split {
+    padding: 48px 0 64px;
+  }
+
+  .course {
+    padding: 48px 0 64px;
+  }
+
+  .courseTitle {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .moduleRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .moduleImg {
+    width: 100%;
+  }
+}

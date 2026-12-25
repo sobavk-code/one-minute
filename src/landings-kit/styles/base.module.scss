@@ -1,0 +1,309 @@
+/**
+ * База Landing KIT: токены и типографика из гайдлайнов Figma
+ * (Landing blocks · Guidelines): сетка 1200, шрифт Onest,
+ * ритм отступов Standard/Large/Compact.
+ */
+
+.page {
+  /* Токены цветов (Figma variables) */
+  --kit-text: #161a33;
+  --kit-text-secondary: #656c94;
+  --kit-text-tertiary: #9399bd;
+  --kit-text-link: #1a49c9;
+  --kit-text-danger: #fa3448;
+  --kit-brand: #503ae0;
+  --kit-brand-soft: #503ae01a;
+  --kit-bg-white: #fff;
+  --kit-bg-page: #f0f1f3;
+  --kit-bg-secondary: #f0f2ff;
+  --kit-bg-tertiary: #e4e6f7;
+  --kit-bg-dark: #1c172e;
+  --kit-border: #0c11261a;
+  --kit-border-strong: #dadce6;
+  --kit-black-50: #161a3380;
+  --kit-white-70: #ffffffb3;
+  --kit-white-10: #ffffff1a;
+  --kit-blue: #4592d9;
+
+  /* Радиусы и компонентные отступы */
+  --kit-radius-sm: 8px;
+  --kit-radius-md: 10px;
+  --kit-radius-lg: 12px;
+  --kit-radius-card: 20px;
+  --kit-btn-lg-pad-x: 20px;
+  --kit-btn-lg-pad-y: 16px;
+  --kit-btn-sm-pad-x: 16px;
+  --kit-btn-sm-pad-y: 12px;
+  --kit-card-padding: 20px;
+
+  /* Типографика: mobile (360) по умолчанию, дальше — по брейкпоинтам гайдлайнов */
+  --kit-h0-size: 32px;
+  --kit-h0-lh: 36px;
+  --kit-h1-size: 32px;
+  --kit-h1-lh: 36px;
+  --kit-h2-size: 32px;
+  --kit-h2-lh: 36px;
+  --kit-h3-size: 20px;
+  --kit-h3-lh: 26px;
+  --kit-body-l-size: 18px;
+  --kit-body-l-lh: 28px;
+  --kit-body-m-size: 16px;
+  --kit-body-m-lh: 24px;
+  --kit-body-s-size: 14px;
+  --kit-body-s-lh: 20px;
+
+  /* Вертикальный ритм секций: Standard 40 / 64 / 80 / 80 */
+  --kit-section-py: 40px;
+  --kit-section-py-large: 48px;
+  --kit-section-py-compact: 32px;
+  --kit-heading-gap: 32px;
+
+  background: var(--kit-bg-white);
+  color: var(--kit-text);
+  font-family: "Onest", system-ui, sans-serif;
+  font-size: var(--kit-body-m-size);
+  line-height: var(--kit-body-m-lh);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  .page {
+    --kit-card-padding: 24px;
+    --kit-h0-size: 48px;
+    --kit-h0-lh: 52px;
+    --kit-h1-size: 36px;
+    --kit-h1-lh: 40px;
+    --kit-h2-size: 48px;
+    --kit-h2-lh: 52px;
+    --kit-h3-size: 24px;
+    --kit-h3-lh: 28px;
+    --kit-body-l-size: 18px;
+    --kit-body-l-lh: 28px;
+    --kit-body-s-size: 16px;
+    --kit-body-s-lh: 24px;
+    --kit-section-py: 64px;
+    --kit-section-py-large: 64px;
+    --kit-section-py-compact: 40px;
+    --kit-heading-gap: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    --kit-h0-size: 56px;
+    --kit-h0-lh: 56px;
+    --kit-h1-size: 48px;
+    --kit-h1-lh: 52px;
+    --kit-h2-size: 48px;
+    --kit-h2-lh: 52px;
+    --kit-body-l-size: 24px;
+    --kit-body-l-lh: 32px;
+    --kit-body-m-size: 18px;
+    --kit-body-m-lh: 24px;
+    --kit-section-py: 80px;
+    --kit-section-py-large: 80px;
+    --kit-section-py-compact: 48px;
+    --kit-heading-gap: 48px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .page {
+    --kit-h0-size: 80px;
+    --kit-h0-lh: 80px;
+    --kit-h1-size: 64px;
+    --kit-h1-lh: 68px;
+    --kit-h2-size: 56px;
+    --kit-h2-lh: 60px;
+    --kit-section-py-large: 100px;
+  }
+}
+
+/* Контейнер 1200; боковые отступы по таблице сетки гайдлайнов */
+.container {
+  margin-inline: auto;
+  max-width: 1200px;
+  padding-inline: 16px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 64px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    padding-inline: 0;
+  }
+}
+
+.section {
+  padding-block: var(--kit-section-py);
+}
+
+.sectionLarge {
+  padding-block: var(--kit-section-py-large);
+}
+
+.sectionCompact {
+  padding-block: var(--kit-section-py-compact);
+}
+
+/* Типографика */
+.h0 {
+  font-size: var(--kit-h0-size);
+  font-weight: 500;
+  letter-spacing: -1.6px;
+  line-height: var(--kit-h0-lh);
+  margin: 0;
+}
+
+.h1 {
+  font-size: var(--kit-h1-size);
+  font-weight: 500;
+  letter-spacing: -1.6px;
+  line-height: var(--kit-h1-lh);
+  margin: 0;
+}
+
+.h2 {
+  font-size: var(--kit-h2-size);
+  font-weight: 500;
+  letter-spacing: -1.2px;
+  line-height: var(--kit-h2-lh);
+  margin: 0;
+}
+
+.h3 {
+  font-size: var(--kit-h3-size);
+  font-weight: 500;
+  line-height: var(--kit-h3-lh);
+  margin: 0;
+}
+
+.bodyL {
+  font-size: var(--kit-body-l-size);
+  line-height: var(--kit-body-l-lh);
+}
+
+.bodyM {
+  font-size: var(--kit-body-m-size);
+  line-height: var(--kit-body-m-lh);
+}
+
+.bodyS {
+  font-size: var(--kit-body-s-size);
+  line-height: var(--kit-body-s-lh);
+}
+
+.caption {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.accent {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.secondary {
+  color: var(--kit-text-secondary);
+}
+
+/* Кнопки */
+.btn {
+  align-items: center;
+  background: var(--kit-brand);
+  border: 0;
+  border-radius: var(--kit-radius-lg);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  gap: 10px;
+  justify-content: center;
+  line-height: 28px;
+  min-height: 56px;
+  padding: var(--kit-btn-lg-pad-y) var(--kit-btn-lg-pad-x);
+  text-decoration: none;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--kit-text-link);
+  outline-offset: 2px;
+}
+
+.btnWhite {
+  background: #fff;
+  color: var(--kit-text);
+}
+
+.btnBlue {
+  background: var(--kit-blue);
+}
+
+.btnSmall {
+  border-radius: var(--kit-radius-md);
+  font-size: 16px;
+  line-height: 24px;
+  min-height: 48px;
+  padding: 12px 16px;
+}
+
+/* Плашка-фишка (hero badges) */
+.badge {
+  align-items: center;
+  backdrop-filter: blur(6px);
+  background: var(--kit-black-50);
+  border-radius: var(--kit-radius-md);
+  color: #fff;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.badgeLight {
+  background: var(--kit-bg-secondary);
+  color: var(--kit-text);
+}
+
+/* Текстовый логотип «Интеллектум» (знак — SVG, текст — SB Sans Display) */
+.logoIntellectum {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+}
+
+.logoIntellectumText {
+  color: #184ea1;
+  font-family: "SB Sans Display", "Onest", system-ui, sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  line-height: 1;
+  white-space: nowrap;
+}

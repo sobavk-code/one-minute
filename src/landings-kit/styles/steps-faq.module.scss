@@ -1,0 +1,249 @@
+/* Шаги, этапы списком, FAQ */
+
+.head {
+  margin-bottom: var(--kit-heading-gap);
+  text-align: center;
+}
+
+.centerCta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--kit-heading-gap);
+}
+
+/* Шаги карточками */
+.stepsGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stepCard {
+  background: #fff;
+  border: 1px solid var(--kit-border);
+  border-radius: var(--kit-radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.stepTitle {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  margin: 0;
+}
+
+.stepText {
+  color: var(--kit-text-secondary);
+  font-size: 16px;
+  line-height: 24px;
+  margin: 0;
+}
+
+.stepChips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.stepChip {
+  background: var(--kit-bg-secondary);
+  border-radius: var(--kit-radius-md);
+  color: var(--kit-brand);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 8px 12px;
+  width: fit-content;
+}
+
+.footnote {
+  color: var(--kit-text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+  margin: 24px auto 0;
+  max-width: 800px;
+  text-align: center;
+}
+
+.footnoteLink {
+  color: var(--kit-text-link);
+}
+
+/* Этапы списком (номерные строки) */
+.listRows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 0;
+}
+
+.listRow {
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--kit-border);
+  border-radius: var(--kit-radius-card);
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+}
+
+.listNumber {
+  color: var(--kit-brand);
+  flex: none;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.listText {
+  font-size: 18px;
+  line-height: 26px;
+}
+
+/* FAQ */
+.faqTertiary {
+  background: var(--kit-bg-tertiary);
+}
+
+.faqWide {
+  margin-inline: auto;
+  max-width: 1360px;
+  padding-inline: 16px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .faqWide {
+    padding-inline: 40px;
+  }
+}
+
+.faqLayout {
+  display: grid;
+  gap: 48px;
+  grid-template-columns: 300px minmax(0, 1fr);
+}
+
+.faqLayout:not(:has(.faqIllustration)) {
+  grid-template-columns: 1fr;
+}
+
+.faqIllustration {
+  align-self: start;
+  position: sticky;
+  top: 24px;
+}
+
+.faqIllustrationImg {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.faqMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-heading-gap);
+  min-width: 0;
+}
+
+.faqTitle {
+  margin: 0 0 var(--kit-heading-gap);
+  text-align: center;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faqItem {
+  background: #fff;
+  border-radius: var(--kit-radius-card);
+  overflow: clip;
+}
+
+.faqQuestionWrap {
+  margin: 0;
+}
+
+.faqQuestion {
+  align-items: flex-start;
+  background: none;
+  border: 0;
+  color: var(--kit-text);
+  cursor: pointer;
+  display: flex;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  gap: 24px;
+  justify-content: space-between;
+  line-height: 26px;
+  padding: 24px;
+  text-align: left;
+  width: 100%;
+}
+
+.faqQuestion:focus-visible {
+  outline: 2px solid var(--kit-text-link);
+  outline-offset: -2px;
+}
+
+.faqToggle {
+  color: var(--kit-text-secondary);
+  flex: none;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 26px;
+}
+
+.faqPanel {
+  padding: 0 24px 24px;
+}
+
+.faqAnswer {
+  color: var(--kit-text-secondary);
+  font-size: 16px;
+  line-height: 24px;
+  margin: 0;
+  max-width: 900px;
+}
+
+@media (max-width: 1023px) {
+  .faqLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .faqIllustration {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .faqQuestion {
+    font-size: 18px;
+    padding: 20px;
+  }
+
+  .faqPanel {
+    padding: 0 20px 20px;
+  }
+
+  .listRow {
+    padding: 20px;
+  }
+}
