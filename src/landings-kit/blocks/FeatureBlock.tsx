@@ -98,7 +98,7 @@ export function FeatureCardBlockView({ block }: { block: FeatureCardBlock }) {
                 {block.bullets.map((b) => (
                   <li key={b} className={s.fcBullet}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/kit/assets/icon-check.svg" alt="" width={16} height={16} />
+                    <img src="/one-minute/kit/assets/icon-check.svg" alt="" width={16} height={16} />
                     <span>{b}</span>
                   </li>
                 ))}

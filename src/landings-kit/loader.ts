@@ -30,5 +30,5 @@ export function loadKitLandingSpec(slug: string): KitLandingPageSpec | null {
     return null;
   }
   const raw = fs.readFileSync(filePath, "utf8");
-  return JSON.parse(raw) as KitLandingPageSpec;
+  return JSON.parse((raw).replace(/"\/kit\/assets\//g, "\"/one-minute/kit/assets/")) as KitLandingPageSpec;
 }

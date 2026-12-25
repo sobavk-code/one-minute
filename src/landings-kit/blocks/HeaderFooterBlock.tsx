@@ -38,7 +38,7 @@ export function FooterBlockView({ block }: { block: FooterBlock }) {
             <LogoImage src={block.logo} alt={block.logoAlt} />
             {block.registryNote && (
               <div className={s.registry}>
-                <Image src="/kit/assets/logo-registry.svg" alt="" width={40} height={40} />
+                <Image src="/one-minute/kit/assets/logo-registry.svg" alt="" width={40} height={40} />
                 <p className={s.registryText}>
                   {block.registryNote.map((line, i) => (
                     <span key={i} className={s.registryLine}>

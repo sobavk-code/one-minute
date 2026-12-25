@@ -46,7 +46,7 @@ export function IntellectumLogo({ alt }: { alt: string }) {
   return (
     <span className={base.logoIntellectum} role="img" aria-label={alt}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/kit/assets/logo-intellectum-mark.svg" alt="" width={32} height={30} />
+      <img src="/one-minute/kit/assets/logo-intellectum-mark.svg" alt="" width={32} height={30} />
       <span className={base.logoIntellectumText}>Интеллектум</span>
     </span>
   );

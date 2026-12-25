@@ -8,7 +8,7 @@ import s from "../styles/cards.module.scss";
 import { CtaButton, Lines } from "./shared";
 
 function Card({ card, variant }: { card: CardGridCard; variant: string }) {
-  const icon = card.bulletsIcon ?? "/kit/assets/icon-check.svg";
+  const icon = card.bulletsIcon ?? "/one-minute/kit/assets/icon-check.svg";
   return (
     <article className={`${s.card} ${s[`card_${variant}`] ?? ""}`}>
       {card.image && variant !== "bullets" && (
