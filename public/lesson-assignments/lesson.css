@@ -1,0 +1,105 @@
+/* Lesson page, using the type and spacing tokens of the exported KIT. */
+.lesson {
+  padding-block: var(--kit-section-py);
+  text-align: center;
+}
+.tinted { background: var(--kit-bg-secondary); }
+.lesson h2, .intro, .account {
+  max-width: 930px;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.intro, .account {
+  font-size: var(--kit-body-l-size);
+  line-height: var(--kit-body-l-lh);
+}
+.intro {
+  color: #565e85;
+  margin-block: 20px 0;
+}
+.account {
+  margin-block: 0 24px;
+  font-weight: 500;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: var(--kit-heading-gap) 0 32px;
+  text-align: left;
+}
+.tiles li {
+  padding: var(--kit-card-padding);
+  border-radius: var(--kit-radius-card);
+  background: white;
+}
+.steps li { border: 1px solid var(--kit-border-strong); }
+.tiles h3, .story p:first-child {
+  font-weight: 500;
+  font-size: var(--kit-h3-size);
+  line-height: var(--kit-h3-lh);
+  margin: 0;
+  text-wrap: pretty;
+}
+.tiles p, .story p + p {
+  margin: 12px 0 0;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: #4a5172;
+}
+.scenario {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  grid-template-rows: 1fr auto;
+  gap: 28px 5%;
+  align-items: center;
+  margin-top: var(--kit-heading-gap);
+  text-align: left;
+}
+.story { align-self: end; }
+.story p + p { margin-top: 20px; }
+.scenario img {
+  grid-area: 1 / 2 / 3 / 3;
+  width: 100%;
+  height: auto;
+  border-radius: var(--kit-radius-card);
+}
+.scenario a { justify-self: start; align-self: start; margin-bottom: 5%; }
+main a { text-align: center; max-width: 100%; text-wrap: balance; }
+a:focus-visible { outline: 3px solid #1a49c9; outline-offset: 4px; }
+footer address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-style: normal;
+  padding-top: 24px;
+  border-top: 1px solid var(--kit-border-strong);
+}
+footer p, footer address { margin: 0; }
+footer p, footer address, footer a[class] {
+  color: #505879;
+  font-size: 14px;
+  line-height: 1.5;
+}
+footer a:hover { color: var(--kit-text-link); text-decoration: underline; }
+footer .header-footer_footerInner__STgjW { gap: 28px; }
+@media (max-width: 1100px) {
+  .tiles:not(ol) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles h3 { font-size: 20px; line-height: 1.25; }
+}
+@media (max-width: 960px) {
+  .scenario { display: flex; flex-direction: column; max-width: 680px; margin-inline: auto; }
+  .scenario a { align-self: center; margin: 0; }
+  .steps .tiles { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .tiles:not(ol) { grid-template-columns: 1fr; }
+  .tiles { gap: 12px; }
+  .intro { margin-top: 16px; }
+  .lesson h2 { font-size: clamp(26px, 8.5vw, 32px); line-height: 1.15; }
+  .lesson a, main .hero_ctaRow__mJfD5 a { font-size: 16px; padding-inline: 14px; }
+  footer .header-footer_footerCols__CuAz5 { gap: 24px; }
+  footer .header-footer_legalList__P_ZKR { flex-direction: column; gap: 14px; }
+}
